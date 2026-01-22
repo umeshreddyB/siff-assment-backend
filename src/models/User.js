@@ -12,4 +12,12 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
+const blogs = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    content: { type: String, required: true },
+  }
+)
+
+export const Blog = mongoose.model('Blog', blogs);
 export default mongoose.model('User', userSchema)

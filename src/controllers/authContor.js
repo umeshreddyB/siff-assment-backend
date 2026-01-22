@@ -2,6 +2,8 @@ import User from '../models/User.js'
 import { hashPassword, comparePassword } from '../utils/password.js'
 import { generateToken } from '../utils/jwt.js'
 import { OAuth2Client } from 'google-auth-library'
+import { Blog } from '../models/User.js'
+
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID)
 
@@ -35,7 +37,6 @@ export const login = async (req, res) => {
   res.json({ token: generateToken(user) })
 }
 
-
 export const googleAuth = async (req, res) => {
   const { token } = req.body
 
@@ -57,4 +58,10 @@ export const googleAuth = async (req, res) => {
   }
 
   res.json({ token: generateToken(user) })
+}
+
+
+export const getBlogs = async (req, res) => {
+  const blogs = await Blog.find()
+  res.json(blogs)
 }
